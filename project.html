@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energy Consumption Forecasting System</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:#f4f6f9;
+        }
+
+        nav{
+            background:#1e3a8a;
+            padding:15px 50px;
+        }
+
+        nav ul{
+            list-style:none;
+            display:flex;
+            justify-content:center;
+        }
+
+        nav ul li{
+            margin:0 20px;
+        }
+
+        nav ul li a{
+            color:white;
+            text-decoration:none;
+            font-size:18px;
+            font-weight:bold;
+        }
+
+        nav ul li a:hover{
+            color:#facc15;
+        }
+
+        .hero{
+            text-align:center;
+            padding:80px 20px;
+            background:linear-gradient(to right,#2563eb,#0ea5e9);
+            color:white;
+        }
+
+        .hero h1{
+            font-size:45px;
+            margin-bottom:20px;
+        }
+
+        .hero p{
+            font-size:20px;
+            margin-bottom:30px;
+        }
+
+        .btn{
+            display:inline-block;
+            padding:12px 25px;
+            background:white;
+            color:#2563eb;
+            text-decoration:none;
+            border-radius:5px;
+            font-weight:bold;
+        }
+
+        .btn:hover{
+            background:#facc15;
+            color:black;
+        }
+
+        .container{
+            width:80%;
+            margin:auto;
+            padding:50px 0;
+        }
+
+        .about{
+            text-align:center;
+        }
+
+        .about h2{
+            margin-bottom:20px;
+            color:#1e3a8a;
+        }
+
+        .about p{
+            font-size:18px;
+            line-height:1.8;
+        }
+
+        .prediction-form{
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+            margin-top:40px;
+        }
+
+        .prediction-form h2{
+            text-align:center;
+            color:#1e3a8a;
+            margin-bottom:20px;
+        }
+
+        .form-group{
+            margin-bottom:15px;
+        }
+
+        label{
+            display:block;
+            margin-bottom:5px;
+            font-weight:bold;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            border:1px solid #ccc;
+            border-radius:5px;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            background:#1e3a8a;
+            color:white;
+            border:none;
+            border-radius:5px;
+            font-size:18px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#2563eb;
+        }
+
+        footer{
+            background:#1e3a8a;
+            color:white;
+            text-align:center;
+            padding:15px;
+            margin-top:50px;
+        }
+    </style>
+</head>
+<body>
+  <!-- Hero Section -->
+    <section class="hero">
+        <h1>Energy Consumption Forecasting System</h1>
+        <p>
+            The system analyzes historical energy consumption data along with environmental 
+            factors such as temperature, humidity,  co2_emission, and time-based information to
+             generate accurate forecasts.
+        </p>
+        <a href="#prediction" class="btn">Predict Now</a>
+    </section>
+
+    <!-- About Section -->
+    <div class="container">
+        <section class="about">
+            <h2>Welcome</h2>
+            <p>
+                The Energy Consumption Forecasting System helps users estimate
+                future electricity usage based on historical data and environmental
+                factors. The system uses advanced Machine Learning algorithms to
+                provide accurate predictions for efficient energy management.
+            </p>
+        </section>
+
+        <!-- Prediction Form -->
+        <section class="prediction-form" id="prediction">
+            <h2>Energy Consumption Prediction</h2>
+            </section>
+        
+<br>
+
+
+           <h3>Enter Your Details</h3>
+<form action="{{ url_for('predict') }}" method="post">
+            
+                <label for="country">country:</label>
+                <select  name="country" id="fifth" required="required">
+,        
+
+                        <option value="Germany">Germany</option>
+                        <option value="France">France</option>
+                        <option value="Netherlands">Netherlands</option>
+                        <option value="Italy">Italy</option>
+                        <option value="Spain">Spain</option>
+                        <option value="Sweden">Sweden</option>
+                        <option value="Norway">Norway</option>
+                        <option value="Poland">Poland</option>
+                        <option value="Turkey">Turkey</option>
+                        <option value="United Kingdom">United Kingdom</option>
+                        <option value="United States">United States</option>
+                        <option value="Canada">Canada</option>
+                        <option value="Brazil">Brazil</option>
+                        <option value="India">India</option>
+                        <option value="China">China</option>
+                        <option value="Japan">Japan</option>
+                        <option value="Australia">Australia</option>
+                        <option value="South Africa">South Africa</option>
+                        <option value="Mexico">Mexico</option>
+                        <option value="Indonesia">Indonesia</option>
+        </select><br><br>
+                
+                <label for="avg_temperature">avg_temperature:</label>
+                <input name="avg_temperature" id="fifth" required="required">
+                
+        <br><br>
+            
+                
+                <label for="humidity">humidity</label>:</label>
+                <input type="text" name = 'humidity' required>
+                
+                <br><br>
+                <label for="co2_emission">co2_emission:</label>
+                <input type="text" name = 'co2_emission' required>
+<br><br>
+
+
+                <label for="urban_population">urban_population</label>
+                <input type="text" name ="urban_population" required>
+                <br><br>
+
+                <label for="industrial_activity_index">industrial_activity_index:</label>
+                <input type="text" name = 'industrial_activity_index' required>
+<br><br>
+                <label for="energy_price">energy_price:</label>
+                <input type="text" name = 'energy_price' required>
+<br><br>
+            </select>
+                
+                <button type="submit">Predict consumption</button>
+            </form>
+            <!-- <p class="disclaimer">**Disclaimer:** This is a basic website for demonstration purposes only. A real prediction model would require additional features and machine learning integration.</p>
+        </section> -->
+        <!-- <section class="results">
+            <h2>Predicted Price</h2>
+            <p id="predicted-price">**This is where the predicted price will be displayed.**</p>
+        </section> -->
+    </main>
+    <div class="Prediction">
+    <h2>Consumption Pridcited is : {{ prediction }}</h2>
+    </div>          
+            </form>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Energy Consumption Forecasting System | AI Project</p>
+    </footer>
+
+</body>
+</html>
